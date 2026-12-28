@@ -1,0 +1,37 @@
+{{!-- The custom header: full-viewport photo on the front page, a shorter
+      banner everywhere else. Falls back to the bundled header photo when no
+      cover image is set in Ghost admin. --}}
+<div class="custom-header">
+
+    <div class="custom-header-media">
+        <div class="site-header-image" role="img" aria-label="{{@site.title}}"
+             style="background-image: url({{#if @site.cover_image}}{{img_url @site.cover_image size="xl"}}{{else}}{{asset "images/header.jpg"}}{{/if}});"></div>
+    </div>
+
+    <div class="site-branding">
+        <div class="wrap">
+            <div class="site-branding-text">
+                {{#is "home"}}
+                    <h1 class="site-title"><a href="{{@site.url}}" rel="home">{{@site.title}}</a></h1>
+                {{else}}
+                    <p class="site-title"><a href="{{@site.url}}" rel="home">{{@site.title}}</a></p>
+                {{/is}}
+
+                {{#if @site.description}}
+                    <p class="site-description">{{@site.description}}</p>
+                {{/if}}
+            </div>
+
+            {{#is "home"}}
+                <a href="#content" class="menu-scroll-down" aria-label="Scroll down to content">
+                    <svg class="icon icon-arrow-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                        <path d="M12 4v13m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="screen-reader-text">Scroll down to content</span>
+                </a>
+            {{/is}}
+        </div>
+    </div>
+
+</div>

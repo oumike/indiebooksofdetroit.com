@@ -1,0 +1,32 @@
+{
+  "name": "indiebooks",
+  "description": "Twenty Seventeen dark, ported to Ghost for Independent Bookstores of Detroit",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "GPL-2.0-or-later",
+  "author": {
+    "name": "Michael Cojocari",
+    "email": "michael.cojocari@gmail.com"
+  },
+  "config": {
+    "posts_per_page": 10,
+    "image_sizes": {
+      "s": { "width": 400 },
+      "m": { "width": 750 },
+      "l": { "width": 1000 },
+      "xl": { "width": 2000 }
+    },
+    "custom": {
+      "sidebar_title": {
+        "type": "text",
+        "default": "About This Site"
+      },
+      "sidebar_text": {
+        "type": "text",
+        "default": "This is a photo blog focused on independent book stores close to or in Detroit Michigan."
+      }
+    }
+  }
+}

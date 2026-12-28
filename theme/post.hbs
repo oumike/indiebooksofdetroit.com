@@ -1,0 +1,71 @@
+{{!< default}}
+
+{{#post}}
+
+    {{#if feature_image}}
+        <div class="single-featured-image-header">
+            <img src="{{img_url feature_image size="xl"}}"
+                 alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+        </div>
+    {{/if}}
+
+    <div class="wrap">
+
+        <div id="primary" class="content-area">
+            <main id="main" class="site-main">
+
+                <article class="post {{post_class}}">
+
+                    <header class="entry-header">
+                        <div class="entry-meta">
+                            <span class="posted-on">
+                                <time class="entry-date published" datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time>
+                            </span>
+                            {{#if primary_author}}
+                                <span class="byline">by {{primary_author.name}}</span>
+                            {{/if}}
+                        </div>
+                        <h1 class="entry-title">{{title}}</h1>
+                    </header>
+
+                    <div class="entry-content">
+                        {{content}}
+                    </div>
+
+                    {{#if tags}}
+                        <footer class="entry-footer">
+                            <span class="cat-tags-links">{{tags separator=", "}}</span>
+                        </footer>
+                    {{/if}}
+
+                </article>
+
+                <nav class="navigation post-navigation" aria-label="Posts">
+                    <div class="nav-links">
+                        {{#prev_post}}
+                            <div class="nav-previous">
+                                <a href="{{url}}">
+                                    <span class="screen-reader-text">Previous Post</span>
+                                    <span class="post-title">{{title}}</span>
+                                </a>
+                            </div>
+                        {{/prev_post}}
+                        {{#next_post}}
+                            <div class="nav-next">
+                                <a href="{{url}}">
+                                    <span class="screen-reader-text">Next Post</span>
+                                    <span class="post-title">{{title}}</span>
+                                </a>
+                            </div>
+                        {{/next_post}}
+                    </div>
+                </nav>
+
+            </main>
+        </div>
+
+        {{> "sidebar"}}
+
+    </div>
+
+{{/post}}
