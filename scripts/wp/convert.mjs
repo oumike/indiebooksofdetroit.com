@@ -1,7 +1,7 @@
 import TurndownService from 'turndown';
 
 const IMAGE_FILE = /\.(jpe?g|png|gif|webp|avif)$/i;
-const SITE = 'https://indiebooksofdetroit.com';
+const SAME_SITE_HREF = /href=(["'])https?:\/\/(?:www\.)?indiebooksofdetroit\.com\/(?!wp-content\/)/g;
 
 const clean = (url) => (url ?? '').split(/[?#]/)[0];
 const hasClass = (node, cls) => node.classList?.contains(cls) ?? false;
@@ -21,12 +21,16 @@ export function htmlToMarkdown(html, imageMap) {
     return local;
   };
 
-  /** An <img> as Markdown, wrapped in its link only when that link goes somewhere other than an image file. */
+  /**
+   * An <img> as Markdown, wrapped in its link only when that link goes to another
+   * site. Links to the image file or to its same-site WordPress attachment page
+   * are dropped so the lightbox can open the photo.
+   */
   const imageMd = (img) => {
     const md = `![${escapeAlt(img.getAttribute('alt') ?? '')}](${localImage(img.getAttribute('src'))})`;
     const anchor = img.closest('a');
     const href = clean(anchor?.getAttribute('href'));
-    return anchor && href && !IMAGE_FILE.test(href) ? `[${md}](${anchor.getAttribute('href')})` : md;
+    return anchor && href && !IMAGE_FILE.test(href) && !href.startsWith('/') ? `[${md}](${anchor.getAttribute('href')})` : md;
   };
 
   const captionOf = (node) => {
@@ -41,7 +45,8 @@ export function htmlToMarkdown(html, imageMap) {
   td.addRule('gallery', {
     filter: (n) =>
       (n.nodeName === 'FIGURE' && hasClass(n, 'wp-block-gallery')) ||
-      (n.nodeName === 'UL' && (hasClass(n, 'blocks-gallery-grid') || hasClass(n, 'wp-block-gallery'))),
+      (n.nodeName === 'UL' && (hasClass(n, 'blocks-gallery-grid') || hasClass(n, 'wp-block-gallery'))) ||
+      (n.nodeName === 'DIV' && hasClass(n, 'gallery')),
     replacement: (_content, node) => {
       const items = Array.from(node.querySelectorAll('img')).map((img) => {
         const figure = img.closest('figure');
@@ -80,7 +85,7 @@ export function htmlToMarkdown(html, imageMap) {
   });
 
   // Same-site links become root-relative so they survive the move.
-  const body = html.replace(new RegExp(`href="${SITE}/(?!wp-content/)`, 'g'), 'href="/');
+  const body = html.replace(SAME_SITE_HREF, 'href=$1/');
   let md = td.turndown(body);
   for (const cut of INTERVIEW_CUTS) md = md.replace(cut, '');
   return `${md.replace(/\n{3,}/g, '\n\n').trim()}\n`;

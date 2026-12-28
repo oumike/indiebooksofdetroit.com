@@ -62,6 +62,31 @@ describe('htmlToMarkdown', () => {
     expect(md).toContain('<div class="gallery">');
   });
 
+  test('a classic [gallery] shortcode becomes a gallery div, dropping file and attachment-page links', () => {
+    const html = `<div id='gallery-7' class='gallery galleryid-49 gallery-columns-3 gallery-size-thumbnail'><figure class='gallery-item'>
+      <div class='gallery-icon landscape'><a href='${U}E.jpg'><img src="${U}E-150x150.jpg" alt="" /></a></div>
+      <figcaption class='wp-caption-text gallery-caption' id='gallery-7-68'>
+        Front of the store.
+      </figcaption></figure><figure class='gallery-item'>
+      <div class='gallery-icon landscape'><a href='https://indiebooksofdetroit.com/2018/08/07/squirreled-away-books/f/'><img src="${U}F-150x150.jpg" alt="" /></a></div></figure></div>`;
+    expect(htmlToMarkdown(html, mapAll(html))).toBe(
+      '<div class="gallery">\n\n![](./E-150x150.jpg)\n*Front of the store.*\n\n![](./F-150x150.jpg)\n\n</div>\n',
+    );
+  });
+
+  test('a photo linked to its own WordPress attachment page loses the link, on http or https', () => {
+    const img = 'https://indiebooksofdetroit.com/wp-content/uploads/2018/08/P8040053-1024x768.jpg';
+    for (const scheme of ['https', 'http']) {
+      const html = `<p><a href="${scheme}://indiebooksofdetroit.com/2018/08/07/squirreled-away-books/p8040053/"><img src="${img}" alt=""></a></p>`;
+      expect(htmlToMarkdown(html, mapAll(html))).toBe('![](./P8040053-1024x768.jpg)\n');
+    }
+  });
+
+  test('same-site text links become root-relative on http too', () => {
+    const md = htmlToMarkdown('<p>See <a href="http://indiebooksofdetroit.com/2021/06/27/betties-pages/">this</a>.</p>', new Map());
+    expect(md).toBe('See [this](/2021/06/27/betties-pages/).\n');
+  });
+
   test('audio players and their MP3 links are dropped, with IE shim removed', () => {
     const md = htmlToMarkdown(fixture('prosperos-books-and-media'), mapAll(fixture('prosperos-books-and-media')));
     expect(md).not.toMatch(/audio|mp3|script|createElement|sumat\.org/i);

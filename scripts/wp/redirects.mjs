@@ -20,6 +20,8 @@ export function buildUploadRedirects(media, postUrlById) {
       const dir = pathOf(m.source_url).replace(/[^/]+$/, '');
       paths.add(dir + details.original_image);
     }
+    // The attachment page (<post>/<photo>/); unattached ones are /?attachment_id=N, i.e. the home page.
+    if (m.link && pathOf(m.link) !== '/') paths.add(pathOf(m.link));
     for (const from of paths) out.push({ from, to });
   }
   return out;

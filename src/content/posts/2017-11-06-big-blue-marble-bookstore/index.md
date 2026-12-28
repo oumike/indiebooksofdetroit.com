@@ -12,6 +12,8 @@ Recently my wife and I were out in Philadelphia visiting some close friends when
 
 For more information on this bookstore (if you’re in Philly) please visit their website [here.](https://www.bigbluemarblebooks.com/)
 
+<div class="gallery">
+
 ![](./PA300337.jpg)
 
 ![](./PA300327.jpg)
@@ -51,5 +53,7 @@ For more information on this bookstore (if you’re in Philly) please visit thei
 ![](./PA300216.jpg)
 
 ![](./PA300212.jpg)
+
+</div>
 
 [](https://www.bigbluemarblebooks.com/)

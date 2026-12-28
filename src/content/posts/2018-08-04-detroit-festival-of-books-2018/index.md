@@ -12,6 +12,8 @@ This year we were fortunate to be able to visit the Detroit Festival of Books at
 
 Read more about next year’s Bookfest [here](http://detroitbookfest.com/).
 
+<div class="gallery">
+
 ![](./P7150027.jpg)
 
 ![](./P7150006.jpg)
@@ -45,3 +47,5 @@ Read more about next year’s Bookfest [here](http://detroitbookfest.com/).
 ![](./P7150041.jpg)
 
 ![](./P7150045.jpg)
+
+</div>

@@ -10,6 +10,8 @@ description: "Read It Again Books has been a mainstay in Novi Michigan for nearl
 
 Read It Again Books has been a mainstay in Novi Michigan for nearly twenty years.  I was happy to find that the owner and staff were warm and open people who graciously allowed me to visit and take photos.
 
+<div class="gallery">
+
 ![](./P9300004.jpg)
 
 ![](./P9300009.jpg)
@@ -43,5 +45,7 @@ Read It Again Books has been a mainstay in Novi Michigan for nearly twenty years
 ![](./P9300012.jpg)
 
 ![](./P9300071.jpg)
+
+</div>
 
 You can find more information about Read It Again Books by clicking [here](http://www.readitagainbooks-novi.com/).

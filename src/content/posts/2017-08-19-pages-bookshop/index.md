@@ -8,25 +8,22 @@ cover: "./P8120051.jpg"
 description: "Front of the store."
 ---
 
-![](./P8120051.jpg)
+<div class="gallery">
 
-Front of the store.
+![](./P8120051.jpg)
+*Front of the store.*
 
 ![](./P8120039.jpg)
-
-Full length.
+*Full length.*
 
 ![](./P8120010.jpg)
-
-Front Selection
+*Front Selection*
 
 ![](./P8120011.jpg)
-
-Signature Seat
+*Signature Seat*
 
 ![](./P8120055.jpg)
-
-Another closer look at the Signature Seat
+*Another closer look at the Signature Seat*
 
 ![](./P8120029.jpg)
 
@@ -63,3 +60,5 @@ Another closer look at the Signature Seat
 ![](./P8120063.jpg)
 
 ![](./P8120069.jpg)
+
+</div>

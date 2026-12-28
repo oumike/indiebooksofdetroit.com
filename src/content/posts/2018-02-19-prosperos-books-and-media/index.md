@@ -14,6 +14,8 @@ I had the good fortune to find this bookstore in Kansas City a few weeks ago whi
 
 You can find more about this bookstore at their website [here](http://prosperosbookstore.com/).
 
+<div class="gallery">
+
 ![](./P1280835.jpg)
 
 ![](./P1280849.jpg)
@@ -123,3 +125,5 @@ You can find more about this bookstore at their website [here](http://prosperos
 ![](./P1281119.jpg)
 
 ![](./P1281120.jpg)
+
+</div>

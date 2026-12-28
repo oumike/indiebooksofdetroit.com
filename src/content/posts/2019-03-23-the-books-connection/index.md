@@ -12,6 +12,8 @@ With a colorful focus on Romance novels, The Books Connection caters to it’s c
 
 For more information about this bookstore please visit their [website.](http://www.thebooksconnection.com)
 
+<div class="gallery">
+
 ![](./TheBooksConnection-1.jpg)
 
 ![](./TheBooksConnection-2.jpg)
@@ -67,3 +69,5 @@ For more information about this bookstore please visit their [website.](http://w
 ![](./TheBooksConnection-27.jpg)
 
 ![](./TheBooksConnection-28.jpg)
+
+</div>

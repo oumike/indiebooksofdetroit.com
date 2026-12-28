@@ -24,6 +24,21 @@ describe('buildUploadRedirects', () => {
     expect(out).toEqual([{ from: '/wp-content/uploads/2025/04/x.jpg', to: '/' }]);
   });
 
+  test('an attachment page under its post points at the post', () => {
+    const out = buildUploadRedirects([{
+      id: 4, post: 10, source_url: `${U}P1.jpg`, media_details: {},
+      link: 'https://indiebooksofdetroit.com/2025/04/30/vons-book-shop/p1/',
+    }], new Map([[10, vons]]));
+    expect(out).toContainEqual({ from: '/2025/04/30/vons-book-shop/p1/', to: vons });
+  });
+
+  test('an unattached ?attachment_id= link adds no redirect from the home page to itself', () => {
+    const out = buildUploadRedirects([{
+      id: 5, post: 0, source_url: `${U}z.jpg`, media_details: {}, link: 'https://indiebooksofdetroit.com/?attachment_id=5',
+    }], new Map());
+    expect(out).toEqual([{ from: '/wp-content/uploads/2025/04/z.jpg', to: '/' }]);
+  });
+
   test('media attached to a post that was not imported points at the home page', () => {
     const out = buildUploadRedirects([{ id: 3, post: 999, source_url: `${U}y.jpg`, media_details: {} }], new Map());
     expect(out[0].to).toBe('/');
