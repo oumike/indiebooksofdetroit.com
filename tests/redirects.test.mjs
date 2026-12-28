@@ -39,6 +39,33 @@ describe('buildUploadRedirects', () => {
     expect(out).toEqual([{ from: '/wp-content/uploads/2025/04/z.jpg', to: '/' }]);
   });
 
+  test('an unattached photo that a post shows points at that post, attachment page included', () => {
+    const out = buildUploadRedirects([{
+      id: 6, post: 0, source_url: `${U}AisleWay.jpg`,
+      media_details: { sizes: { large: { source_url: `${U}AisleWay-1024x766.jpg` } } },
+      link: 'https://indiebooksofdetroit.com/aisleway/',
+    }], new Map(), new Map([[6, [vons]]]));
+    expect(out).toEqual(expect.arrayContaining([
+      { from: '/wp-content/uploads/2025/04/AisleWay.jpg', to: vons },
+      { from: '/wp-content/uploads/2025/04/AisleWay-1024x766.jpg', to: vons },
+      { from: '/aisleway/', to: vons },
+    ]));
+  });
+
+  test('a photo attached to one post but shown only in another points at the one that shows it', () => {
+    const other = '/2024/09/17/road-less-traveled/';
+    const out = buildUploadRedirects([{ id: 7, post: 10, source_url: `${U}w.jpg`, media_details: {} }],
+      new Map([[10, vons]]), new Map([[7, [other]]]));
+    expect(out[0].to).toBe(other);
+  });
+
+  test('a photo shown in several posts prefers the post it is attached to', () => {
+    const other = '/2024/09/17/road-less-traveled/';
+    const out = buildUploadRedirects([{ id: 8, post: 10, source_url: `${U}v.jpg`, media_details: {} }],
+      new Map([[10, vons]]), new Map([[8, [other, vons]]]));
+    expect(out[0].to).toBe(vons);
+  });
+
   test('media attached to a post that was not imported points at the home page', () => {
     const out = buildUploadRedirects([{ id: 3, post: 999, source_url: `${U}y.jpg`, media_details: {} }], new Map());
     expect(out[0].to).toBe('/');

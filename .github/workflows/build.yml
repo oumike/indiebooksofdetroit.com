@@ -135,8 +135,9 @@ jobs:
 
       - name: Serve and probe
         # nginx -t, the home page, a post, the trailing-slash redirect, /feed/,
-        # /category/, a real old /wp-content/uploads/ photo URL, the 404 page and
-        # the /_astro/ cache headers. The same script release.yml runs.
+        # /category/, a real old /wp-content/uploads/ photo URL, a date archive,
+        # the 404 page and the /_astro/ cache headers. The same script
+        # release.yml runs.
         run: |
           set -euo pipefail
           docker run -d --name ci-smoke -p 8080:80 indiebooks-web:ci

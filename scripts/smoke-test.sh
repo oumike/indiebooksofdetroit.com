@@ -49,16 +49,24 @@ check "/feed/ redirects to the RSS feed" "$(status /feed/) $(location /feed/)" "
 check "a category redirects home" "$(status /category/bookstores/) $(location /category/bookstores/)" "301 /"
 
 # A real WordPress resized-photo URL, of the kind old Facebook posts link to.
-read -r upload upload_post < <(jq -r '[.[] | select((.from | test("^/wp-content/uploads/.*-1024x[0-9]+\\.jpe?g$")) and (.to | test("^/[0-9]{4}/")))][0] | "\(.from) \(.to)"' src/data/wp-redirects.json)
-check "an old upload ($upload) redirects to its post" "$(status "$upload") $(location "$upload")" "301 $upload_post"
+# Fixed on purpose: Vons' photos are not attached to it in WordPress, which is
+# exactly the case that once sent every recent photo to the home page.
+upload='/wp-content/uploads/2025/04/AisleWay-1024x766.jpg'
+check "an old upload ($upload) redirects to its post" "$(status "$upload") $(location "$upload")" "301 $post"
 
-check "a missing page is a 404" "$(status /nope/)" 404
-if grep -q 'Independent Bookstores of Detroit' <<<"$(curl -sS "$BASE/nope/")"; then
-  echo "ok   the 404 page is the site's own"
-else
-  echo "FAIL the 404 body is not the site's 404 page"
-  fail=1
-fi
+# Trimming a post URL used to give a WordPress date archive.
+check "a date archive redirects home" "$(status /2025/04/) $(location /2025/04/)" "301 /"
+
+# /tag/ is a real folder with no index.html: nginx's bare 403 unless handled.
+for missing in /nope/ /tag/; do
+  check "$missing is a 404" "$(status "$missing")" 404
+  if grep -q 'Independent Bookstores of Detroit' <<<"$(curl -sS "$BASE$missing")"; then
+    echo "ok   $missing shows the site's own 404 page"
+  else
+    echo "FAIL $missing does not show the site's 404 page"
+    fail=1
+  fi
+done
 
 asset=$(curl -fsS "$BASE/" | grep -oE '/_astro/[^"]+\.(css|webp|jpg)' | head -1 || true)
 if [[ -z "$asset" ]]; then

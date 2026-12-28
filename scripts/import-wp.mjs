@@ -108,6 +108,8 @@ async function main() {
   const mediaById = new Map(media.map((m) => [m.id, m]));
 
   const sourceFor = mediaSourceLookup(media);
+  const mediaIdBySource = new Map(media.map((m) => [sourceFor(m.source_url), m.id]));
+  const shownIn = new Map();
 
   await rm(POSTS_DIR, { recursive: true, force: true });
   await mkdir(POSTS_DIR, { recursive: true });
@@ -148,6 +150,10 @@ async function main() {
       return [src, file, data.length];
     });
     const fileBySource = new Map(written.map(([src, file]) => [src, file]));
+    for (const src of sources) {
+      const id = mediaIdBySource.get(src);
+      if (id !== undefined) shownIn.set(id, [...(shownIn.get(id) ?? []), postUrl(date, slug)]);
+    }
     imageCount += written.length;
     imageBytes += written.reduce((sum, [, , n]) => sum + n, 0);
 
@@ -177,7 +183,7 @@ async function main() {
     { from: '/feed/', to: '/rss.xml' },
     ...[...postUrlById.values()].map((url) => ({ from: `${url}feed/`, to: url })),
   ];
-  const all = [...buildUploadRedirects(media, postUrlById), ...buildTagRedirects(tags), ...fixed];
+  const all = [...buildUploadRedirects(media, postUrlById, shownIn), ...buildTagRedirects(tags), ...fixed];
   const byFrom = new Map();
   for (const r of all) if (!byFrom.has(r.from)) byFrom.set(r.from, r);
   const redirects = [...byFrom.values()].sort((a, b) => a.from.localeCompare(b.from));

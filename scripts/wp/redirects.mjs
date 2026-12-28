@@ -5,12 +5,19 @@ const pathOf = (url) => new URL(url).pathname;
 
 /**
  * Every URL WordPress ever served for each upload (the original, the -scaled
- * copy and each resized variant) → the post it belongs to, or `/`.
+ * copy and each resized variant) → the post that shows it, or `/`.
+ *
+ * `shownIn` maps a media id to the post URLs whose body or cover uses it. Most
+ * WordPress photos are not attached to any post (`post: 0`), so the attachment
+ * alone would send them home. The attached post wins when it is one of the
+ * posts showing the photo; otherwise the first post showing it does.
  */
-export function buildUploadRedirects(media, postUrlById) {
+export function buildUploadRedirects(media, postUrlById, shownIn = new Map()) {
   const out = [];
   for (const m of media) {
-    const to = postUrlById.get(m.post) ?? '/';
+    const attached = postUrlById.get(m.post);
+    const users = shownIn.get(m.id) ?? [];
+    const to = (users.includes(attached) ? attached : users[0]) ?? attached ?? '/';
     const paths = new Set([pathOf(m.source_url)]);
     const details = m.media_details ?? {};
     for (const size of Object.values(details.sizes ?? {})) {

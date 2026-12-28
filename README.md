@@ -160,7 +160,9 @@ photo files under `/wp-content/uploads/`, including WordPress's resized
 `-1024x768` and `-scaled` copies, attachment pages, `/feed/`, per-post feeds,
 renamed tags) is in `src/data/wp-redirects.json`. `npm run build` turns that
 into `build/redirects.map`, which nginx uses to answer each with a 301 to the
-post (or page) that replaced it. `/category/...` goes to the home page.
+post that shows that photo (or the page that replaced it). `/category/...` and
+the old date archives (`/2025/`, `/2025/04/`, `/2025/04/30/`) go to the home
+page.
 
 ## The WordPress importer (initial migration only)
 
