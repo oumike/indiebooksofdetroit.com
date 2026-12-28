@@ -62,12 +62,21 @@ describe('htmlToMarkdown', () => {
     expect(md).toContain('<div class="gallery">');
   });
 
-  test('audio becomes an audio tag pointing at the mapped file, with IE shim removed', () => {
-    const html = fixture('prosperos-books-and-media');
-    const audioMap = new Map([['https://sumat.org/wp-content/uploads/2018/02/Prosperos-Full-Interview.mp3', '/audio/Prosperos-Full-Interview.mp3']]);
-    const md = htmlToMarkdown(html, mapAll(html), audioMap);
-    expect(md).toContain('<audio controls preload="none" src="/audio/Prosperos-Full-Interview.mp3"></audio>');
-    expect(md).not.toMatch(/script|createElement|sumat\.org/);
+  test('audio players and their MP3 links are dropped, with IE shim removed', () => {
+    const md = htmlToMarkdown(fixture('prosperos-books-and-media'), mapAll(fixture('prosperos-books-and-media')));
+    expect(md).not.toMatch(/audio|mp3|script|createElement|sumat\.org/i);
+  });
+
+  test('text introducing the removed interviews is dropped too', () => {
+    const prosperos = htmlToMarkdown(fixture('prosperos-books-and-media'), mapAll(fixture('prosperos-books-and-media')));
+    expect(prosperos).not.toMatch(/interview|cojoradio/i);
+    expect(prosperos).toContain('find more about this bookstore');
+
+    const readItAgain = htmlToMarkdown(
+      '<p>Read It Again Books has been a mainstay.&nbsp; The following is a two part interview (big thanks to Anthony Cojocari who edited them for me) I conducted with the owner as well as some photos.&nbsp; Enjoy!</p>\n<p>Part 1:</p>\n<p>Part 2:</p>\n<p>After.</p>',
+      new Map(),
+    );
+    expect(readItAgain).toBe('Read It Again Books has been a mainstay.\n\nAfter.\n');
   });
 
   test('columns and group wrappers are flattened, keeping their images', () => {

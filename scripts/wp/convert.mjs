@@ -11,10 +11,10 @@ const escapeAlt = (s) => s.replace(/[[\]\\]/g, '\\$&').replace(/\s+/g, ' ').trim
  * Convert a WordPress (Gutenberg + classic) post body to Markdown.
  *
  * imageMap: every WP image URL a post may reference (original, -scaled, sized) → './local.jpg'
- * audioMap: every audio URL → its public path. An unmapped image or audio file
- * throws, so the importer can never silently drop media.
+ * An unmapped image throws, so the importer can never silently drop photos.
+ * Audio players (old sumat.org interview MP3s, now gone) are dropped on purpose.
  */
-export function htmlToMarkdown(html, imageMap, audioMap = new Map()) {
+export function htmlToMarkdown(html, imageMap) {
   const localImage = (url) => {
     const local = imageMap.get(clean(url));
     if (!local) throw new Error(`No local image for ${clean(url)}`);
@@ -36,7 +36,7 @@ export function htmlToMarkdown(html, imageMap, audioMap = new Map()) {
   };
 
   const td = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', emDelimiter: '*', codeBlockStyle: 'fenced' });
-  td.remove(['script', 'style', 'button', 'svg', 'noscript']);
+  td.remove(['script', 'style', 'button', 'svg', 'noscript', 'audio']);
 
   td.addRule('gallery', {
     filter: (n) =>
@@ -68,16 +68,6 @@ export function htmlToMarkdown(html, imageMap, audioMap = new Map()) {
     },
   });
 
-  td.addRule('audio', {
-    filter: 'audio',
-    replacement: (_content, node) => {
-      const src = clean(node.getAttribute('src') ?? node.querySelector('source')?.getAttribute('src'));
-      const local = audioMap.get(src);
-      if (!local) throw new Error(`No local audio for ${src}`);
-      return `\n\n<audio controls preload="none" src="${local}"></audio>\n\n`;
-    },
-  });
-
   td.addRule('image', {
     filter: 'img',
     replacement: (_content, node) => imageMd(node),
@@ -91,5 +81,14 @@ export function htmlToMarkdown(html, imageMap, audioMap = new Map()) {
 
   // Same-site links become root-relative so they survive the move.
   const body = html.replace(new RegExp(`href="${SITE}/(?!wp-content/)`, 'g'), 'href="/');
-  return `${td.turndown(body).trim()}\n`;
+  let md = td.turndown(body);
+  for (const cut of INTERVIEW_CUTS) md = md.replace(cut, '');
+  return `${md.replace(/\n{3,}/g, '\n\n').trim()}\n`;
 }
+
+// The audio interviews are gone, so the text that introduced them goes too.
+const INTERVIEW_CUTS = [
+  /[ \u00a0]*The following is an interview that my brother Anthony[^\n]*?cojoradio\.com\)\./g,
+  /[ \u00a0]*The following is a two part interview[^\n]*?Enjoy!/g,
+  /^Part [12]:[ \u00a0]*$/gm,
+];

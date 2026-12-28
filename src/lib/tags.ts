@@ -22,6 +22,22 @@ export const TAG_MERGES: Record<string, string | null> = {
   'books-and-mortar': 'Books & Mortar',
   booksandmortar: 'Books & Mortar',
   bettiespages: 'Bettie’s Pages',
+  gothamnight: 'Gotham Night Comics',
+  gothamnightcomics: 'Gotham Night Comics',
+  'john-king': 'John King Books',
+  'john-king-books': 'John King Books',
+  'paper-trail': 'Paper Trail Books',
+  'paper-trail-books': 'Paper Trail Books',
+  paperback: 'Paperback Outlet',
+  paperbackoutlet: 'Paperback Outlet',
+  'read-it-again-books': 'Read It Again Books',
+  readitagainbooks: 'Read It Again Books',
+  booksconnection: 'The Books Connection',
+  thebooksconnection: 'The Books Connection',
+  'redford-michigan': 'redford',
+  farmingtonmichigan: 'farmington',
+  philly: 'Philadelphia',
+  'detroit-bookfest': 'bookfest',
 };
 
 export function normalizeTag(raw: string): string | null {

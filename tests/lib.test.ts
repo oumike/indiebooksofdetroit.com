@@ -30,6 +30,22 @@ describe('tags', () => {
     expect(normalizeTag('booksandmortar')).toBe('Books & Mortar');
   });
 
+  test('near-duplicate store, place and event tags merge', () => {
+    const pairs = [
+      ['gothamnight', 'gothamnightcomics'],
+      ['john king', 'john king books'],
+      ['paper trail', 'paper trail books'],
+      ['paperback', 'paperbackoutlet'],
+      ['read it again books', 'readitagainbooks'],
+      ['redford', 'redford michigan'],
+      ['farmington', 'farmingtonmichigan'],
+      ['Philadelphia', 'Philly'],
+      ['booksconnection', 'thebooksconnection'],
+      ['bookfest', 'detroit bookfest'],
+    ];
+    for (const [a, b] of pairs) expect(normalizeTag(a)).toBe(normalizeTag(b));
+  });
+
   test('unknown tags pass through decoded', () => {
     expect(normalizeTag('armada')).toBe('armada');
   });
