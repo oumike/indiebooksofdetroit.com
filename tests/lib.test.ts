@@ -1,4 +1,5 @@
 process.env.TZ = 'America/Detroit';
+import { pageNumbers, pageSlice } from '../src/lib/paginate.ts';
 
 import { describe, expect, test } from 'vitest';
 import { postUrl, tagUrl } from '../src/lib/urls.ts';
@@ -75,5 +76,30 @@ describe('text', () => {
     expect(out.endsWith('…')).toBe(true);
     expect(out.length).toBeLessThanOrEqual(161);
     expect(out).not.toMatch(/wor…$/);
+  });
+});
+
+describe('pageSlice', () => {
+  const items = Array.from({ length: 23 }, (_, i) => i);
+
+  test('page 1 lives at the base and links to /page/2/', () => {
+    const p = pageSlice(items, 1, '/', 10);
+    expect(p.data).toEqual(items.slice(0, 10));
+    expect(p).toMatchObject({ currentPage: 1, lastPage: 3, prev: undefined, next: '/page/2/' });
+  });
+
+  test('page 2 links back to the base, not /page/1/', () => {
+    expect(pageSlice(items, 2, '/tag/x/', 10)).toMatchObject({ prev: '/tag/x/', next: '/tag/x/page/3/' });
+  });
+
+  test('the last page has no next link', () => {
+    const p = pageSlice(items, 3, '/', 10);
+    expect(p.data).toEqual([20, 21, 22]);
+    expect(p).toMatchObject({ prev: '/page/2/', next: undefined });
+  });
+
+  test('pageNumbers lists the pages after the first', () => {
+    expect(pageNumbers(23, 10)).toEqual([2, 3]);
+    expect(pageNumbers(10, 10)).toEqual([]);
   });
 });

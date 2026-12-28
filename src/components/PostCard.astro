@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { displayDate, urlOf, type Post } from '../lib/posts.ts';
+import TagLinks from './TagLinks.astro';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, date, cover, description, tags } = post.data;
+const url = urlOf(post);
+---
+<article class="post">
+  <header class="entry-header">
+    <div class="entry-meta">
+      <span class="posted-on"><time class="entry-date published" datetime={date.toISOString()}>{displayDate(date)}</time></span>
+    </div>
+    <h2 class="entry-title"><a href={url} rel="bookmark">{title}</a></h2>
+  </header>
+
+  {cover && (
+    <div class="post-thumbnail">
+      <a href={url} aria-hidden="true" tabindex="-1">
+        <Image src={cover} alt={title} widths={[750, 1000, 2000]} sizes="(max-width: 48em) 100vw, 58vw" layout="none" />
+      </a>
+    </div>
+  )}
+
+  <div class="entry-content">
+    {description && <p>{description}</p>}
+    <a class="more-link" href={url}>Continue reading<span class="screen-reader-text"> “{title}”</span></a>
+  </div>
+
+  <TagLinks tags={tags} />
+</article>

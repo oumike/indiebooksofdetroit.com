@@ -1,0 +1,13 @@
+---
+import { SITE } from '../site.config.ts';
+---
+<nav id="site-navigation" class="main-navigation" aria-label="Top menu">
+  <button class="menu-toggle" aria-controls="top-menu" aria-expanded="false">Menu</button>
+  <div class="menu-top-menu-container">
+    <ul id="top-menu" class="menu">
+      {SITE.nav.map((item) => (
+        <li class="menu-item"><a href={item.href}>{item.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</nav>

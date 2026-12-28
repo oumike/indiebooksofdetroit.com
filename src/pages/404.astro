@@ -1,0 +1,24 @@
+---
+import Sidebar from '../components/Sidebar.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config.ts';
+---
+<BaseLayout title="Page not found" bodyClass="error404">
+  <div class="wrap">
+    <div id="primary" class="content-area">
+      <main id="main" class="site-main">
+        <article class="post error-page">
+          <header class="entry-header">
+            <div class="entry-meta">Error 404</div>
+            <h1 class="entry-title">Page not found</h1>
+          </header>
+          <div class="entry-content">
+            <p>That page could not be found. It may have moved, or the link may be wrong.</p>
+            <p><a href="/">Return to {SITE.title}</a></p>
+          </div>
+        </article>
+      </main>
+    </div>
+    <Sidebar />
+  </div>
+</BaseLayout>

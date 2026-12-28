@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { PageSlice } from '../lib/paginate.ts';
+import type { Post } from '../lib/posts.ts';
+import Pagination from './Pagination.astro';
+import PostCard from './PostCard.astro';
+import Sidebar from './Sidebar.astro';
+
+interface Props {
+  page: PageSlice<Post>;
+  /** Set on tag archives; omitted on the home page and its later pages. */
+  tag?: string;
+}
+const { page, tag } = Astro.props;
+const isHome = !tag && page.currentPage === 1;
+const pageSuffix = page.currentPage > 1 ? ` – Page ${page.currentPage}` : '';
+const title = tag ? `Tag: ${tag}${pageSuffix}` : isHome ? undefined : `Page ${page.currentPage}`;
+---
+<BaseLayout
+  title={title}
+  description={tag ? `Independent bookstore posts tagged ${tag}.` : undefined}
+  isHome={isHome}
+  bodyClass={tag ? 'archive' : 'blog'}
+>
+  <div class="wrap">
+    {tag && (
+      <header class="page-header">
+        <h1 class="page-title">Tag: {tag}</h1>
+      </header>
+    )}
+    <div id="primary" class="content-area">
+      <main id="main" class="site-main">
+        {page.data.map((post) => <PostCard post={post} />)}
+        <Pagination page={page} />
+      </main>
+    </div>
+    <Sidebar />
+  </div>
+</BaseLayout>

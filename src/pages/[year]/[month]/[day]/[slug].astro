@@ -1,0 +1,55 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getImage, Image } from 'astro:assets';
+import { render } from 'astro:content';
+import PostNav from '../../../../components/PostNav.astro';
+import Sidebar from '../../../../components/Sidebar.astro';
+import TagLinks from '../../../../components/TagLinks.astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { displayDate, getPosts, shareImage, urlOf } from '../../../../lib/posts.ts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post, i) => {
+    const [year, month, day, slug] = urlOf(post).split('/').filter(Boolean);
+    return { params: { year, month, day, slug }, props: { post, newer: posts[i - 1], older: posts[i + 1] } };
+  });
+}) satisfies GetStaticPaths;
+
+const { post, newer, older } = Astro.props;
+const { title, date, cover, description, tags } = post.data;
+const { Content } = await render(post);
+const share = shareImage(post);
+const ogImage = share ? (await getImage({ src: share, width: 1200, format: 'jpg' })).src : undefined;
+---
+<BaseLayout title={title} description={description} ogImage={ogImage} ogType="article" bodyClass="single single-post">
+  {cover && (
+    <div class="single-featured-image-header" slot="before-content">
+      <Image src={cover} alt={title} widths={[1000, 2000]} sizes="100vw" layout="none" loading="eager" />
+    </div>
+  )}
+
+  <div class="wrap">
+    <div id="primary" class="content-area">
+      <main id="main" class="site-main">
+        <article class="post">
+          <header class="entry-header">
+            <div class="entry-meta">
+              <span class="posted-on"><time class="entry-date published" datetime={date.toISOString()}>{displayDate(date)}</time></span>
+            </div>
+            <h1 class="entry-title">{title}</h1>
+          </header>
+
+          <div class="entry-content">
+            <Content />
+          </div>
+
+          <TagLinks tags={tags} />
+        </article>
+
+        <PostNav older={older} newer={newer} />
+      </main>
+    </div>
+    <Sidebar />
+  </div>
+</BaseLayout>

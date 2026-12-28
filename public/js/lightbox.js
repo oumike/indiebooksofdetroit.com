@@ -3,16 +3,14 @@
  *
  * The WordPress galleries linked every photo to its full-size upload, so a
  * click gave you the high-resolution version. This keeps that promise but
- * enlarges in place instead of leaving the page.
+ * enlarges in place instead of leaving the page: the full-size file is the
+ * widest candidate in the image's srcset.
  *
- * Ghost serves resized copies from /content/images/size/wNNN/..., so the
- * original is always reachable by dropping that one path segment. Posts that
- * came across as raw WordPress markup still carry their <a href="...-scaled.jpg">
- * wrappers; those hrefs are used directly and the navigation is suppressed.
+ * A photo wrapped in a link to somewhere other than an image file is a real
+ * link and is left alone.
  */
 (function () {
     var IMAGE_URL = /\.(jpe?g|png|gif|webp|avif)(\?.*)?$/i;
-    var GHOST_SIZE = /\/size\/w\d+(?:h\d+)?\//;
 
     var images = [].slice.call(
         document.querySelectorAll('article.post .entry-content img')
@@ -21,9 +19,6 @@
     var items = [];
 
     images.forEach(function (img) {
-        // Bookmark cards are links to other sites, not photographs.
-        if (img.closest('.kg-bookmark-card')) { return; }
-
         var anchor = img.closest('a');
         if (anchor && !IMAGE_URL.test(anchor.getAttribute('href') || '')) {
             return; // A genuine link -- leave it doing its job.
@@ -47,22 +42,7 @@
      * ------------------------------------------------------------- */
 
     function fullSizeFor(img) {
-        // Ghost's cards put the unresized upload in src and only the derived
-        // widths in srcset, so src is the one to want. Going through srcset
-        // instead would ask for a /size/wNNNN/ copy that Ghost has to generate
-        // and cache to disk for no gain -- it never upscales past the original.
-        var attr = img.getAttribute('src');
-        var src = attr ? new URL(attr, document.baseURI).href : (img.currentSrc || img.src);
-
-        if (GHOST_SIZE.test(src)) {
-            return src.replace(GHOST_SIZE, '/');
-        }
-
-        if (src.indexOf('/content/images/') !== -1) {
-            return src;
-        }
-
-        return largestInSrcset(img.getAttribute('srcset')) || src;
+        return largestInSrcset(img.getAttribute('srcset')) || img.currentSrc || img.src;
     }
 
     function largestInSrcset(srcset) {
@@ -86,8 +66,10 @@
     }
 
     function captionFor(img) {
+        // Imported captions are an <em> on the line after the photo.
+        var next = img.nextElementSibling;
         var figure = img.closest('figure');
-        var caption = figure && figure.querySelector('figcaption');
+        var caption = next && next.tagName === 'EM' ? next : figure && figure.querySelector('figcaption');
 
         if (caption && caption.textContent.trim()) {
             return caption.textContent.trim();

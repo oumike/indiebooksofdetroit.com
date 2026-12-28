@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PostList from '../../../components/PostList.astro';
+import { pageSlice } from '../../../lib/paginate.ts';
+import { getPosts, tagCounts } from '../../../lib/posts.ts';
+import { tagSlug } from '../../../lib/tags.ts';
+import { tagUrl } from '../../../lib/urls.ts';
+import { SITE } from '../../../site.config.ts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return tagCounts(posts).map(({ name }) => ({
+    params: { tag: tagSlug(name) },
+    props: { name, page: pageSlice(posts.filter((p) => p.data.tags.includes(name)), 1, tagUrl(name), SITE.pageSize) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { name, page } = Astro.props;
+---
+<PostList page={page} tag={name} />

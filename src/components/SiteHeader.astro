@@ -1,0 +1,32 @@
+---
+import { SITE } from '../site.config.ts';
+
+interface Props {
+  isHome: boolean;
+}
+const { isHome } = Astro.props;
+const Title = isHome ? 'h1' : 'p';
+---
+<div class="custom-header">
+  <div class="custom-header-media">
+    <div class="site-header-image" role="img" aria-label={SITE.title} style="background-image: url(/images/header.jpg);"></div>
+  </div>
+
+  <div class="site-branding">
+    <div class="wrap">
+      <div class="site-branding-text">
+        <Title class="site-title"><a href="/" rel="home">{SITE.title}</a></Title>
+        <p class="site-description">{SITE.description}</p>
+      </div>
+
+      {isHome && (
+        <a href="#content" class="menu-scroll-down" aria-label="Scroll down to content">
+          <svg class="icon icon-arrow-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M12 4v13m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="screen-reader-text">Scroll down to content</span>
+        </a>
+      )}
+    </div>
+  </div>
+</div>
