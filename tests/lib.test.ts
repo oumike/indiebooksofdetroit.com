@@ -4,7 +4,7 @@ import { pageNumbers, pageSlice } from '../src/lib/paginate.ts';
 import { describe, expect, test } from 'vitest';
 import { postUrl, tagUrl } from '../src/lib/urls.ts';
 import { normalizeTag, tagSlug } from '../src/lib/tags.ts';
-import { decodeEntities, excerpt } from '../src/lib/text.ts';
+import { decodeEntities, excerpt, postDescription } from '../src/lib/text.ts';
 
 describe('postUrl', () => {
   test('uses the UTC day even when local time is the previous day', () => {
@@ -101,5 +101,15 @@ describe('pageSlice', () => {
   test('pageNumbers lists the pages after the first', () => {
     expect(pageNumbers(23, 10)).toEqual([2, 3]);
     expect(pageNumbers(10, 10)).toEqual([]);
+  });
+});
+
+describe('postDescription', () => {
+  test('uses the frontmatter description when there is one', () => {
+    expect(postDescription('Set by hand.', 'First paragraph.')).toBe('Set by hand.');
+  });
+
+  test('falls back to the first paragraph of the body', () => {
+    expect(postDescription(undefined, '![](./a.jpg)\n\nA new **store** opened.\n\nMore.')).toBe('A new store opened.');
   });
 });

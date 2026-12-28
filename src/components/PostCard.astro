@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { displayDate, urlOf, type Post } from '../lib/posts.ts';
+import { descriptionOf, displayDate, urlOf, type Post } from '../lib/posts.ts';
 import TagLinks from './TagLinks.astro';
 
 interface Props {
   post: Post;
 }
 const { post } = Astro.props;
-const { title, date, cover, description, tags } = post.data;
+const { title, date, cover, tags } = post.data;
+const description = descriptionOf(post);
 const url = urlOf(post);
 ---
 <article class="post">

@@ -6,7 +6,7 @@ import PostNav from '../../../../components/PostNav.astro';
 import Sidebar from '../../../../components/Sidebar.astro';
 import TagLinks from '../../../../components/TagLinks.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { displayDate, getPosts, shareImage, urlOf } from '../../../../lib/posts.ts';
+import { descriptionOf, displayDate, getPosts, shareImage, urlOf } from '../../../../lib/posts.ts';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -17,7 +17,8 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post, newer, older } = Astro.props;
-const { title, date, cover, description, tags } = post.data;
+const { title, date, cover, tags } = post.data;
+const description = descriptionOf(post);
 const { Content } = await render(post);
 const share = shareImage(post);
 const ogImage = share ? (await getImage({ src: share, width: 1200, format: 'jpg' })).src : undefined;

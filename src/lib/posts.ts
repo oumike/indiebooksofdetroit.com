@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { postDescription } from './text.ts';
 import { postUrl } from './urls.ts';
 
 export type Post = CollectionEntry<'posts'>;
@@ -11,6 +12,8 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export const urlOf = (post: Post): string => postUrl(post.data.date, post.data.slug);
+
+export const descriptionOf = (post: Post): string => postDescription(post.data.description, post.body);
 
 /** Every tag with its post count, most used first. */
 export function tagCounts(posts: Post[]): { name: string; count: number }[] {

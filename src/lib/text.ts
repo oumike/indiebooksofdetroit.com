@@ -25,3 +25,8 @@ export function excerpt(markdown: string, max = 160): string {
   const lastSpace = cut.lastIndexOf(' ');
   return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.]+$/, '')}…`;
 }
+
+/** A post's summary: its frontmatter `description`, or else the first paragraph of its body. */
+export function postDescription(description: string | undefined, body: string | undefined): string {
+  return description ?? excerpt(body ?? '');
+}

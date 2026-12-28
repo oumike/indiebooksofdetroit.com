@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getPosts, urlOf } from '../lib/posts.ts';
+import { descriptionOf, getPosts, urlOf } from '../lib/posts.ts';
 import { SITE } from '../site.config.ts';
 
 export async function GET(context: APIContext) {
@@ -14,7 +14,7 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       link: urlOf(post),
       pubDate: post.data.date,
-      description: post.data.description ?? '',
+      description: descriptionOf(post),
       categories: post.data.tags,
     })),
   });
