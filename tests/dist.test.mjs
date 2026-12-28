@@ -88,4 +88,19 @@ describe('built site', () => {
     const content = section(read(pageOf(post.url)), /<div class="entry-content"/, 'div');
     expect(content).toMatch(/<img [^>]*srcset="/);
   });
+  test('the RSS feed has every post, newest first', () => {
+    const rss = read('rss.xml');
+    expect(rss.match(/<item>/g)).toHaveLength(23);
+    const first = rss.slice(rss.indexOf('<item>')).match(/<link>([^<]+)<\/link>/)[1];
+    expect(first).toBe('https://indiebooksofdetroit.com/2025/04/30/vons-book-shop/');
+  });
+
+  test('a sitemap index exists', () => {
+    expect(existsSync(join(DIST, 'sitemap-index.xml'))).toBe(true);
+  });
+
+  test('the nginx redirect map sends /feed/ to /rss.xml', () => {
+    const map = readFileSync(new URL('../build/redirects.map', import.meta.url), 'utf8');
+    expect(map).toContain('/feed/ /rss.xml;');
+  });
 });

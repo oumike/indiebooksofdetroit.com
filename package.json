@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/gen-nginx-map.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run --exclude tests/dist.test.mjs",
@@ -16,6 +16,8 @@
     "lint": "oxlint"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.3",
     "entities": "^9.0.0"
   },

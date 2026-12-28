@@ -1,4 +1,5 @@
 // @ts-check
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
@@ -7,4 +8,5 @@ export default defineConfig({
   build: { format: 'directory' },
   // Gives Markdown images a srcset; the lightbox opens the largest candidate.
   image: { layout: 'constrained' },
+  integrations: [sitemap()],
 });
