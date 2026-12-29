@@ -1,0 +1,9 @@
+---
+import PostList from '../components/PostList.astro';
+import { pageSlice } from '../lib/paginate.ts';
+import { getPosts } from '../lib/posts.ts';
+import { SITE } from '../site.config.ts';
+
+const page = pageSlice(await getPosts(), 1, '/', SITE.pageSize);
+---
+<PostList page={page} />

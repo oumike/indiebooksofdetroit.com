@@ -1,0 +1,16 @@
+---
+import { tagUrl } from '../lib/urls.ts';
+
+interface Props {
+  tags: string[];
+}
+const { tags } = Astro.props;
+---
+{tags.length > 0 && (
+  <footer class="entry-footer">
+    <span class="cat-tags-links">
+      <span class="screen-reader-text">Tags </span>
+      {tags.map((t, i) => <>{i > 0 && ', '}<a href={tagUrl(t)} rel="tag">{t}</a></>)}
+    </span>
+  </footer>
+)}

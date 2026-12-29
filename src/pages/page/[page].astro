@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PostList from '../../components/PostList.astro';
+import { pageNumbers, pageSlice } from '../../lib/paginate.ts';
+import { getPosts } from '../../lib/posts.ts';
+import { SITE } from '../../site.config.ts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return pageNumbers(posts.length, SITE.pageSize).map((n) => ({
+    params: { page: String(n) },
+    props: { page: pageSlice(posts, n, '/', SITE.pageSize) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+<PostList page={page} />

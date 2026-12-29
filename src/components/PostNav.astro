@@ -1,0 +1,25 @@
+---
+import { urlOf, type Post } from '../lib/posts.ts';
+
+interface Props {
+  older?: Post;
+  newer?: Post;
+}
+const { older, newer } = Astro.props;
+---
+{(older || newer) && (
+  <nav class="navigation post-navigation" aria-label="Posts">
+    <div class="nav-links">
+      {older && (
+        <div class="nav-previous">
+          <a href={urlOf(older)} rel="prev"><span class="screen-reader-text">Previous Post </span><span aria-hidden="true">Previous</span><span class="post-title">{older.data.title}</span></a>
+        </div>
+      )}
+      {newer && (
+        <div class="nav-next">
+          <a href={urlOf(newer)} rel="next"><span class="screen-reader-text">Next Post </span><span aria-hidden="true">Next</span><span class="post-title">{newer.data.title}</span></a>
+        </div>
+      )}
+    </div>
+  </nav>
+)}

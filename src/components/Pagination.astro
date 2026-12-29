@@ -1,0 +1,15 @@
+---
+import type { PageSlice } from '../lib/paginate.ts';
+
+interface Props {
+  page: PageSlice<unknown>;
+}
+const { page } = Astro.props;
+---
+{page.lastPage > 1 && (
+  <nav class="pagination" aria-label="Posts navigation">
+    {page.prev ? <a class="newer-posts" href={page.prev}>&larr; Newer Posts</a> : <span></span>}
+    <span class="page-number">Page {page.currentPage} of {page.lastPage}</span>
+    {page.next ? <a class="older-posts" href={page.next}>Older Posts &rarr;</a> : <span></span>}
+  </nav>
+)}

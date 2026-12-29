@@ -1,0 +1,22 @@
+---
+import { getPosts, tagCounts } from '../lib/posts.ts';
+import { tagUrl } from '../lib/urls.ts';
+import { SITE } from '../site.config.ts';
+
+const tags = tagCounts(await getPosts()).slice(0, 12);
+---
+<aside id="secondary" class="widget-area" aria-label="Blog Sidebar">
+  <section class="widget widget_text">
+    <h2 class="widget-title">{SITE.sidebarTitle}</h2>
+    <div class="textwidget"><p>{SITE.sidebarText}</p></div>
+  </section>
+
+  {tags.length > 0 && (
+    <section class="widget widget_tag_cloud">
+      <h2 class="widget-title">Tags</h2>
+      <div class="tagcloud">
+        {tags.map((t) => <a href={tagUrl(t.name)}>{t.name}</a>)}
+      </div>
+    </section>
+  )}
+</aside>
