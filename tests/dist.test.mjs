@@ -40,6 +40,14 @@ describe('built site', () => {
     expect(posts).toHaveLength(23);
   });
 
+  test('every page footer carries the all-rights-reserved notice', () => {
+    for (const page of ['index.html', '2025/04/30/vons-book-shop/index.html', '404.html']) {
+      const footer = section(read(page), /<footer id="colophon"/, 'footer');
+      expect(footer).toMatch(/&copy; 2017–\d{4} Michael A\. Cojocari\. All rights reserved\./);
+      expect(footer).toContain('may not be copied or reused without permission');
+    }
+  });
+
   test.each(posts.map((p) => [p.url, p]))('%s exists with its decoded title', (_url, post) => {
     const html = read(pageOf(post.url));
     expect(html).toContain(`<h1 class="entry-title">${escapeHtml(post.title)}</h1>`);

@@ -206,3 +206,9 @@ Order matters. Nothing here gets done by the assistant.
    work.
 7. Keep a WordPress export plus the A2 backup somewhere safe, **then** cancel
    A2.
+
+## Copyright
+
+Copyright © 2017–2026 Michael A. Cojocari. All rights reserved. The repo is
+public to read, not to reuse: see [`LICENSE`](LICENSE). The site footer carries
+the same notice (holder and start year are in `src/site.config.ts`).

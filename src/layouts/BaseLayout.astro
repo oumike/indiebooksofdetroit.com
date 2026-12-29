@@ -63,7 +63,10 @@ const image = ogImage ? new URL(ogImage, Astro.site).href : undefined;
   <footer id="colophon" class="site-footer">
     <div class="wrap">
       <a class="site-info-title" href="/">{SITE.title}</a>
-      <p class="site-info">&copy; {new Date().getUTCFullYear()} {SITE.title}</p>
+      <p class="site-info">
+        &copy; {SITE.copyright.since}–{new Date().getUTCFullYear()} {SITE.copyright.holder}. All rights reserved.
+        The photos and writing on this site may not be copied or reused without permission.
+      </p>
     </div>
   </footer>
 </div>

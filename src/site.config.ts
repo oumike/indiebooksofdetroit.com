@@ -6,4 +6,5 @@ export const SITE = {
   // TODO(owner): set the real iCloud+ address at switchover.
   nav: [{ label: 'Email', href: 'mailto:<TODO-owner-iCloud-address>' }],
   pageSize: 10,
+  copyright: { holder: 'Michael A. Cojocari', since: 2017 },
 };
