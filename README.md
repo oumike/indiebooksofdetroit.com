@@ -21,7 +21,10 @@ npm run lint
 
 ## Writing a post
 
-Make a folder under `src/content/posts/` named `<YYYY-MM-DD>-<slug>`, holding
+The quick way: fill in [`docs/new-entry-template.md`](docs/new-entry-template.md)
+and hand it over with the photos to have it turned into a post.
+
+Or by hand: make a folder under `src/content/posts/` named `<YYYY-MM-DD>-<slug>`, holding
 `index.md` and the photos:
 
 ```
